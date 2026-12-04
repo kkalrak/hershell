@@ -80,3 +80,9 @@ dialog button:disabled { opacity: .5; cursor: default; }
 #shell-menu button { display: block; width: 100%; padding: 9px 12px; text-align: left; border: none; background: none; color: #eee; cursor: pointer; }
 #shell-menu button:hover, #shell-menu button:focus-visible { background: #444; }
 #shell-menu button:disabled { opacity: .4; cursor: default; }
+#terminal-pane { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#launchers { display: flex; align-items: center; gap: 6px; margin: 0; padding: 4px 8px; border: 0; border-bottom: 1px solid #333; }
+#launchers span { color: #aaa; font-size: 11px; }
+#launchers button { background: #292929; color: #ddd; border: 1px solid #444; border-radius: 4px; cursor: pointer; }
+#launchers button:hover { background: #383838; }
+#launchers button:disabled { opacity: .5; cursor: default; }

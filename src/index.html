@@ -13,7 +13,15 @@
     <button id="extensions">추가기능 보기</button>
     <button id="add" title="새 셸 (Ctrl+Shift+T)">+ 새 셸</button>
   </aside>
-  <main id="terms"></main>
+  <main id="terminal-pane">
+    <fieldset id="launchers" aria-label="YOLO 실행 명령 입력" disabled>
+      <span>YOLO</span>
+      <button type="button" data-command="codex --dangerously-bypass-approvals-and-sandbox">Codex</button>
+      <button type="button" data-command="claude --dangerously-skip-permissions">Claude</button>
+      <button type="button" data-command="opencode --auto">OpenCode</button>
+    </fieldset>
+    <div id="terms"></div>
+  </main>
   <dialog id="extensions-dialog" aria-labelledby="extensions-title">
     <header><h2 id="extensions-title">추가기능</h2><button id="extensions-close" aria-label="닫기">×</button></header>
     <article>

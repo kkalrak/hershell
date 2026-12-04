@@ -31,6 +31,17 @@ const run = async (cmd) => { await page.keyboard.type(cmd); await page.keyboard.
 await wait(1500);
 await shot('start');
 
+// A comment keeps this check harmless even if a launcher accidentally submits.
+for (const button of await page.locator('#launchers button').all()) {
+  await page.keyboard.type('# ');
+  const command = await button.getAttribute('data-command');
+  await button.click();
+  await page.keyboard.type(' END');
+  await page.waitForFunction(expected => window.__hershell.tail().trimEnd().endsWith(expected), '# ' + command + ' END');
+  await page.keyboard.press('Control+c');
+  await page.waitForFunction(() => /PS [^\n]+>\s*$/.test(window.__hershell.tail()));
+}
+
 // 1. typing in the shell
 await page.click('.term.active .xterm-screen');
 await run('echo hello-from-claude');

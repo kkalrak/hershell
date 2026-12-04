@@ -37,6 +37,7 @@
 ```
 hershell/
 ├─ src/
+│  ├─ auto-continue-ui.ts  자동 계속 배지·메뉴·입력 취소·상태 루프 처리
 │  ├─ main.ts       메인 프로세스: 창 생성, pty(셸) 실행/입력/크기/종료, 출력 묶음 전송, 클립보드
 │  ├─ preload.ts    화면에 공개하는 API(window.pty). contextBridge를 사용
 │  ├─ agent-api.ts  셸 메시지와 브라우저를 위한 공통 로컬 HTTP API
@@ -151,6 +152,8 @@ hershell/
 6. 프레임워크(React 등)를 넣지 마세요.
 
 ## 9. 단축키와 조작
+
+오른쪽 터미널 상단의 YOLO 버튼은 현재 셸의 커서에 Codex, Claude 또는 OpenCode 실행 명령을 붙여넣습니다. Enter는 사용자가 직접 누릅니다. OpenCode의 `--auto`는 명시적으로 거부된 권한을 유지합니다.
 
 | 입력 | 동작 |
 |---|---|
